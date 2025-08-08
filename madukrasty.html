@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madu Krasty - Madu Premium Alami</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        honey: '#F59E0B',
+                        honeyDark: '#D97706',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-amber-50 to-orange-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-honey rounded-full flex items-center justify-center">
+                        <span class="text-2xl">🍯</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">Madu Krasty</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#home" class="text-gray-700 hover:text-honey transition">Beranda</a>
+                    <a href="#products" class="text-gray-700 hover:text-honey transition">Produk</a>
+                    <a href="#about" class="text-gray-700 hover:text-honey transition">Tentang</a>
+                    <a href="#contact" class="text-gray-700 hover:text-honey transition">Kontak</a>
+                </nav>
+                <button id="walletBtn" class="bg-honey hover:bg-honeyDark text-white px-4 py-2 rounded-lg transition">
+                    Connect Wallet
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold text-gray-800 mb-6">Madu Premium Alami</h2>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                Nikmati kelezatan dan khasiat madu murni dari peternakan lebah terpercaya. 
+                Kualitas terbaik untuk kesehatan keluarga Anda.
+            </p>
+            <div class="flex justify-center space-x-4 mb-12">
+                <span class="bg-white px-4 py-2 rounded-full shadow-md">💳 Pembayaran IDR</span>
+                <span class="bg-white px-4 py-2 rounded-full shadow-md">₿ Crypto Payment</span>
+                <span class="bg-white px-4 py-2 rounded-full shadow-md">🦊 MetaMask Ready</span>
+            </div>
+            <button onclick="scrollToProducts()" class="bg-honey hover:bg-honeyDark text-white px-8 py-4 rounded-lg text-lg font-semibold transition transform hover:scale-105">
+                Belanja Sekarang
+            </button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h3 class="text-4xl font-bold text-center text-gray-800 mb-12">Produk Unggulan</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 shadow-lg hover:shadow-xl transition">
+                    <div class="text-6xl text-center mb-4">🍯</div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">Madu Hutan Liar</h4>
+                    <p class="text-gray-600 mb-4">Madu murni dari hutan belantara dengan rasa yang khas dan khasiat tinggi.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-2xl font-bold text-honey">Rp 150.000</span>
+                        <span class="text-sm text-gray-500">≈ 0.01 ETH</span>
+                    </div>
+                    <button onclick="openPaymentModal('Madu Hutan Liar', 150000, 0.01)" class="w-full bg-honey hover:bg-honeyDark text-white py-3 rounded-lg font-semibold transition">
+                        Beli Sekarang
+                    </button>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 shadow-lg hover:shadow-xl transition">
+                    <div class="text-6xl text-center mb-4">🌸</div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">Madu Bunga Randu</h4>
+                    <p class="text-gray-600 mb-4">Madu premium dari nektar bunga randu dengan aroma yang harum dan manis.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-2xl font-bold text-honey">Rp 120.000</span>
+                        <span class="text-sm text-gray-500">≈ 0.008 ETH</span>
+                    </div>
+                    <button onclick="openPaymentModal('Madu Bunga Randu', 120000, 0.008)" class="w-full bg-honey hover:bg-honeyDark text-white py-3 rounded-lg font-semibold transition">
+                        Beli Sekarang
+                    </button>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 shadow-lg hover:shadow-xl transition">
+                    <div class="text-6xl text-center mb-4">🌿</div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">Madu Kelengkeng</h4>
+                    <p class="text-gray-600 mb-4">Madu berkualitas tinggi dari pohon kelengkeng dengan rasa yang lembut.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-2xl font-bold text-honey">Rp 180.000</span>
+                        <span class="text-sm text-gray-500">≈ 0.012 ETH</span>
+                    </div>
+                    <button onclick="openPaymentModal('Madu Kelengkeng', 180000, 0.012)" class="w-full bg-honey hover:bg-honeyDark text-white py-3 rounded-lg font-semibold transition">
+                        Beli Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gradient-to-r from-amber-100 to-orange-100">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-4xl font-bold text-gray-800 mb-6">Mengapa Pilih Madu Krasty?</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <span class="text-2xl">✅</span>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">100% Madu Murni</h4>
+                                <p class="text-gray-600">Tanpa campuran gula atau bahan kimia berbahaya</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-2xl">🏆</span>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Kualitas Premium</h4>
+                                <p class="text-gray-600">Dipanen dari peternakan lebah terpercaya</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-2xl">💳</span>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Pembayaran Fleksibel</h4>
+                                <p class="text-gray-600">Terima IDR dan cryptocurrency</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-2xl">🚚</span>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Pengiriman Cepat</h4>
+                                <p class="text-gray-600">Gratis ongkir untuk pembelian di atas Rp 200.000</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="text-9xl mb-4">🐝</div>
+                    <p class="text-lg text-gray-700 italic">"Dari alam untuk kesehatan Anda"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800 mb-2" id="modalProductName">Madu Hutan Liar</h3>
+                <p class="text-3xl font-bold text-honey" id="modalPrice">Rp 150.000</p>
+                <p class="text-sm text-gray-500" id="modalCryptoPrice">≈ 0.01 ETH</p>
+            </div>
+
+            <div class="space-y-4 mb-6">
+                <h4 class="font-semibold text-gray-800">Pilih Metode Pembayaran:</h4>
+                
+                <!-- IDR Payment -->
+                <button onclick="selectPayment('idr')" id="idrBtn" class="w-full p-4 border-2 border-gray-200 rounded-lg hover:border-honey transition flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-2xl">💳</span>
+                        <div class="text-left">
+                            <p class="font-semibold">Pembayaran IDR</p>
+                            <p class="text-sm text-gray-500">Transfer Bank / E-Wallet</p>
+                        </div>
+                    </div>
+                    <div id="idrCheck" class="w-6 h-6 border-2 border-gray-300 rounded-full hidden">
+                        <div class="w-full h-full bg-honey rounded-full"></div>
+                    </div>
+                </button>
+
+                <!-- Crypto Payment -->
+                <button onclick="selectPayment('crypto')" id="cryptoBtn" class="w-full p-4 border-2 border-gray-200 rounded-lg hover:border-honey transition flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-2xl">₿</span>
+                        <div class="text-left">
+                            <p class="font-semibold">Pembayaran Crypto</p>
+                            <p class="text-sm text-gray-500">ETH via MetaMask</p>
+                        </div>
+                    </div>
+                    <div id="cryptoCheck" class="w-6 h-6 border-2 border-gray-300 rounded-full hidden">
+                        <div class="w-full h-full bg-honey rounded-full"></div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Wallet Status -->
+            <div id="walletStatus" class="mb-4 p-3 bg-gray-100 rounded-lg hidden">
+                <p class="text-sm text-gray-600">Wallet: <span id="walletAddress" class="font-mono"></span></p>
+            </div>
+
+            <div class="flex space-x-3">
+                <button onclick="closePaymentModal()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 py-3 rounded-lg font-semibold transition">
+                    Batal
+                </button>
+                <button onclick="processPayment()" id="payBtn" class="flex-1 bg-honey hover:bg-honeyDark text-white py-3 rounded-lg font-semibold transition">
+                    Bayar Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4 text-center">
+            <div class="text-6xl mb-4">✅</div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">Pembayaran Berhasil!</h3>
+            <p class="text-gray-600 mb-6">Terima kasih atas pembelian Anda. Pesanan akan segera diproses.</p>
+            <button onclick="closeSuccessModal()" class="bg-honey hover:bg-honeyDark text-white px-8 py-3 rounded-lg font-semibold transition">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-honey rounded-full flex items-center justify-center">
+                            <span class="text-xl">🍯</span>
+                        </div>
+                        <h4 class="text-xl font-bold">Madu Krasty</h4>
+                    </div>
+                    <p class="text-gray-400">Kelezatan alami Kesehatan terjaga.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Kontak</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p>📧 tokokrasty@.com</p>
+                        <p>📱 +62 85723609676</p>
+                        <p>📍 Sukabumi, Indonesia</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Pembayaran</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-700 px-3 py-1 rounded text-sm">IDR</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded text-sm">ETH</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded text-sm">MetaMask</span>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Sertifikasi & Partner</h4>
+                    <div class="space-y-3">
+                        <!-- Logo Dinas Kehutanan -->
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 2L3 7v11h4v-6h6v6h4V7l-7-5z"/>
+                                </svg>
+                            </div>
+                            <div class="text-xs text-gray-300">
+                                <div class="font-semibold">Dinas Kehutanan</div>
+                                <div class="text-gray-400">Terdaftar Resmi</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Logo Halal -->
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                                <span class="text-white text-sm font-bold">☪</span>
+                            </div>
+                            <div class="text-xs text-gray-300">
+                                <div class="font-semibold">Halal MUI</div>
+                                <div class="text-gray-400">Bersertifikat</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Logo Petani Milenial -->
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center">
+                                <span class="text-white text-sm">🌾</span>
+                            </div>
+                            <div class="text-xs text-gray-300">
+                                <div class="font-semibold">Petani Milenial</div>
+                                <div class="text-gray-400">Partner Resmi</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Logo NIB -->
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                                <span class="text-white text-xs font-bold">NIB</span>
+                            </div>
+                            <div class="text-xs text-gray-300">
+                                <div class="font-semibold">NIB Terdaftar</div>
+                                <div class="text-gray-400">Nomor Induk Berusaha</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Certification Bar -->
+            <div class="border-t border-gray-700 mt-8 pt-6">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                    <div class="flex items-center space-x-6 text-sm text-gray-400">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-green-400">✓</span>
+                            <span>100% Madu Murni</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-green-400">✓</span>
+                            <span>Halal Certified</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-green-400">✓</span>
+                            <span>Terdaftar Resmi</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">&copy; 2024 Madu Krasty. Semua hak dilindungi.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let selectedPayment = '';
+        let currentProduct = {};
+        let walletConnected = false;
+        let userAccount = '';
+        let web3;
+
+        // Smooth scrolling
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Check MetaMask availability
+        function isMetaMaskInstalled() {
+            return typeof window.ethereum !== 'undefined' && window.ethereum.isMetaMask;
+        }
+
+        // MetaMask connection with improved error handling
+        async function connectWallet() {
+            const walletBtn = document.getElementById('walletBtn');
+            
+            if (!isMetaMaskInstalled()) {
+                alert('MetaMask tidak terdeteksi!\n\nSilakan:\n1. Install MetaMask extension\n2. Refresh halaman ini\n3. Coba connect wallet lagi');
+                window.open('https://metamask.io/download/', '_blank');
+                return;
+            }
+
+            try {
+                // Show loading state
+                walletBtn.textContent = 'Connecting...';
+                walletBtn.disabled = true;
+
+                // Request account access
+                const accounts = await window.ethereum.request({ 
+                    method: 'eth_requestAccounts' 
+                });
+
+                if (accounts.length === 0) {
+                    throw new Error('Tidak ada akun yang dipilih');
+                }
+
+                userAccount = accounts[0];
+                walletConnected = true;
+
+                // Get network info
+                const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+                const networkName = getNetworkName(chainId);
+
+                // Update UI
+                updateWalletUI(userAccount, networkName);
+                
+                // Show success notification
+                showNotification('✅ Wallet berhasil terhubung!', 'success');
+                
+                console.log('Wallet connected:', userAccount);
+                console.log('Network:', networkName);
+
+            } catch (error) {
+                console.error('Connection error:', error);
+                
+                // Reset UI
+                resetWalletUI();
+                
+                // Show specific error messages
+                if (error.code === 4001) {
+                    showNotification('❌ Koneksi dibatalkan oleh user', 'error');
+                } else if (error.code === -32002) {
+                    showNotification('⏳ Request sudah pending, cek MetaMask', 'warning');
+                } else {
+                    showNotification(`❌ Gagal connect: ${error.message}`, 'error');
+                }
+            }
+        }
+
+        // Get network name from chain ID
+        function getNetworkName(chainId) {
+            const networks = {
+                '0x1': 'Ethereum Mainnet',
+                '0x3': 'Ropsten Testnet',
+                '0x4': 'Rinkeby Testnet',
+                '0x5': 'Goerli Testnet',
+                '0x89': 'Polygon Mainnet',
+                '0x13881': 'Polygon Mumbai',
+                '0xa86a': 'Avalanche Mainnet',
+                '0x38': 'BSC Mainnet'
+            };
+            return networks[chainId] || `Unknown Network (${chainId})`;
+        }
+
+        // Update wallet UI when connected
+        function updateWalletUI(account, network) {
+            const walletBtn = document.getElementById('walletBtn');
+            const walletStatus = document.getElementById('walletStatus');
+            const walletAddress = document.getElementById('walletAddress');
+
+            walletBtn.textContent = `${account.slice(0, 6)}...${account.slice(-4)}`;
+            walletBtn.classList.remove('bg-honey', 'hover:bg-honeyDark');
+            walletBtn.classList.add('bg-green-500', 'hover:bg-green-600');
+            walletBtn.disabled = false;
+
+            walletAddress.textContent = `${account.slice(0, 10)}...${account.slice(-8)}`;
+            walletStatus.classList.remove('hidden');
+            
+            // Add network info
+            const networkInfo = walletStatus.querySelector('.network-info') || document.createElement('p');
+            networkInfo.className = 'text-xs text-gray-500 network-info';
+            networkInfo.textContent = `Network: ${network}`;
+            if (!walletStatus.querySelector('.network-info')) {
+                walletStatus.appendChild(networkInfo);
+            }
+        }
+
+        // Reset wallet UI when disconnected
+        function resetWalletUI() {
+            const walletBtn = document.getElementById('walletBtn');
+            const walletStatus = document.getElementById('walletStatus');
+
+            walletBtn.textContent = 'Connect Wallet';
+            walletBtn.classList.remove('bg-green-500', 'hover:bg-green-600');
+            walletBtn.classList.add('bg-honey', 'hover:bg-honeyDark');
+            walletBtn.disabled = false;
+            
+            walletStatus.classList.add('hidden');
+            walletConnected = false;
+            userAccount = '';
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+
+            const notification = document.createElement('div');
+            notification.className = `notification fixed top-20 right-4 px-6 py-3 rounded-lg shadow-lg z-50 max-w-sm`;
+            
+            const colors = {
+                success: 'bg-green-500 text-white',
+                error: 'bg-red-500 text-white',
+                warning: 'bg-yellow-500 text-white',
+                info: 'bg-blue-500 text-white'
+            };
+            
+            notification.className += ` ${colors[type]}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 4 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 4000);
+        }
+
+        // Open payment modal
+        function openPaymentModal(productName, priceIDR, priceETH) {
+            currentProduct = { name: productName, priceIDR, priceETH };
+            
+            document.getElementById('modalProductName').textContent = productName;
+            document.getElementById('modalPrice').textContent = `Rp ${priceIDR.toLocaleString()}`;
+            document.getElementById('modalCryptoPrice').textContent = `≈ ${priceETH} ETH`;
+            
+            document.getElementById('paymentModal').classList.remove('hidden');
+            document.getElementById('paymentModal').classList.add('flex');
+        }
+
+        // Close payment modal
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+            document.getElementById('paymentModal').classList.remove('flex');
+            selectedPayment = '';
+            resetPaymentButtons();
+        }
+
+        // Select payment method
+        function selectPayment(method) {
+            selectedPayment = method;
+            resetPaymentButtons();
+            
+            if (method === 'idr') {
+                document.getElementById('idrBtn').classList.add('border-honey', 'bg-honey', 'bg-opacity-10');
+                document.getElementById('idrCheck').classList.remove('hidden');
+            } else if (method === 'crypto') {
+                document.getElementById('cryptoBtn').classList.add('border-honey', 'bg-honey', 'bg-opacity-10');
+                document.getElementById('cryptoCheck').classList.remove('hidden');
+            }
+        }
+
+        // Reset payment buttons
+        function resetPaymentButtons() {
+            document.getElementById('idrBtn').classList.remove('border-honey', 'bg-honey', 'bg-opacity-10');
+            document.getElementById('cryptoBtn').classList.remove('border-honey', 'bg-honey', 'bg-opacity-10');
+            document.getElementById('idrCheck').classList.add('hidden');
+            document.getElementById('cryptoCheck').classList.add('hidden');
+        }
+
+        // Show IDR payment options
+        function showIDRPaymentOptions() {
+            const modalContent = document.querySelector('#paymentModal .bg-white');
+            modalContent.innerHTML = `
+                <div class="text-center mb-6">
+                    <button onclick="backToPaymentSelection()" class="absolute top-4 left-4 text-gray-500 hover:text-gray-700">
+                        ← Kembali
+                    </button>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Pilih Metode Pembayaran IDR</h3>
+                    <p class="text-3xl font-bold text-honey">${document.getElementById('modalPrice').textContent}</p>
+                    <p class="text-sm text-gray-500">untuk ${currentProduct.name}</p>
+                </div>
+
+                <div class="space-y-4 mb-6">
+                    <h4 class="font-semibold text-gray-800 flex items-center">
+                        <span class="text-xl mr-2">🏦</span>
+                        Transfer Bank
+                    </h4>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="selectIDRMethod('BRI')" class="idr-option p-3 border-2 border-gray-200 rounded-lg hover:border-honey transition text-center">
+                            <div class="font-semibold text-blue-600">BRI</div>
+                            <div class="text-xs text-gray-500">Bank Rakyat Indonesia</div>
+                        </button>
+                        <button onclick="selectIDRMethod('BSI')" class="idr-option p-3 border-2 border-gray-200 rounded-lg hover:border-honey transition text-center">
+                            <div class="font-semibold text-green-600">BSI</div>
+                            <div class="text-xs text-gray-500">Bank Syariah Indonesia</div>
+                        </button>
+                        <button onclick="selectIDRMethod('BJB')" class="idr-option p-3 border-2 border-gray-200 rounded-lg hover:border-honey transition text-center">
+                            <div class="font-semibold text-red-600">BJB</div>
+                            <div class="text-xs text-gray-500">Bank Jabar Banten</div>
+                        </button>
+                        <button onclick="selectIDRMethod('SEABANK')" class="idr-option p-3 border-2 border-gray-200 rounded-lg hover:border-honey transition text-center">
+                            <div class="font-semibold text-blue-500">SeaBank</div>
+                            <div class="text-xs text-gray-500">Digital Banking</div>
+                        </button>
+                    </div>
+
+                    <h4 class="font-semibold text-gray-800 flex items-center mt-6">
+                        <span class="text-xl mr-2">📱</span>
+                        E-Wallet
+                    </h4>
+                    
+                    <div class="grid grid-cols-3 gap-3">
+                        <button onclick="selectIDRMethod('DANA')" class="idr-option p-3 border-2 border-gray-200 rounded-lg hover:border-honey transition text-center">
+                            <div class="font-semibold text-blue-600">DANA</div>
+                            <div class="text-xs text-gray-500">Digital Wallet</div>
+                        </button>
+                        <button onclick="selectIDRMethod('OVO')" class="idr-option p-3 border-2 border-gray-200 rounded-lg hover:border-honey transition text-center">
+                            <div class="font-semibold text-purple-600">OVO</div>
+                            <div class="text-xs text-gray-500">Digital Payment</div>
+                        </button>
+                        <button onclick="selectIDRMethod('GOPAY')" class="idr-option p-3 border-2 border-gray-200 rounded-lg hover:border-honey transition text-center">
+                            <div class="font-semibold text-green-600">GoPay</div>
+                            <div class="text-xs text-gray-500">Gojek Wallet</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex space-x-3">
+                    <button onclick="closePaymentModal()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 py-3 rounded-lg font-semibold transition">
+                        Batal
+                    </button>
+                    <button onclick="processIDRPayment()" id="idrPayBtn" class="flex-1 bg-gray-400 text-white py-3 rounded-lg font-semibold cursor-not-allowed" disabled>
+                        Pilih Metode Dulu
+                    </button>
+                </div>
+            `;
+        }
+
+        // Back to payment selection
+        function backToPaymentSelection() {
+            const modalContent = document.querySelector('#paymentModal .bg-white');
+            modalContent.innerHTML = `
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2" id="modalProductName">${currentProduct.name}</h3>
+                    <p class="text-3xl font-bold text-honey" id="modalPrice">Rp ${currentProduct.priceIDR.toLocaleString()}</p>
+                    <p class="text-sm text-gray-500" id="modalCryptoPrice">≈ ${currentProduct.priceETH} ETH</p>
+                </div>
+
+                <div class="space-y-4 mb-6">
+                    <h4 class="font-semibold text-gray-800">Pilih Metode Pembayaran:</h4>
+                    
+                    <!-- IDR Payment -->
+                    <button onclick="selectPayment('idr')" id="idrBtn" class="w-full p-4 border-2 border-gray-200 rounded-lg hover:border-honey transition flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-2xl">💳</span>
+                            <div class="text-left">
+                                <p class="font-semibold">Pembayaran IDR</p>
+                                <p class="text-sm text-gray-500">Transfer Bank / E-Wallet</p>
+                            </div>
+                        </div>
+                        <div id="idrCheck" class="w-6 h-6 border-2 border-gray-300 rounded-full hidden">
+                            <div class="w-full h-full bg-honey rounded-full"></div>
+                        </div>
+                    </button>
+
+                    <!-- Crypto Payment -->
+                    <button onclick="selectPayment('crypto')" id="cryptoBtn" class="w-full p-4 border-2 border-gray-200 rounded-lg hover:border-honey transition flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-2xl">₿</span>
+                            <div class="text-left">
+                                <p class="font-semibold">Pembayaran Crypto</p>
+                                <p class="text-sm text-gray-500">ETH via MetaMask</p>
+                            </div>
+                        </div>
+                        <div id="cryptoCheck" class="w-6 h-6 border-2 border-gray-300 rounded-full hidden">
+                            <div class="w-full h-full bg-honey rounded-full"></div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Wallet Status -->
+                <div id="walletStatus" class="mb-4 p-3 bg-gray-100 rounded-lg ${walletConnected ? '' : 'hidden'}">
+                    <p class="text-sm text-gray-600">Wallet: <span id="walletAddress" class="font-mono">${walletConnected ? userAccount.slice(0, 10) + '...' + userAccount.slice(-8) : ''}</span></p>
+                </div>
+
+                <div class="flex space-x-3">
+                    <button onclick="closePaymentModal()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 py-3 rounded-lg font-semibold transition">
+                        Batal
+                    </button>
+                    <button onclick="processPayment()" id="payBtn" class="flex-1 bg-honey hover:bg-honeyDark text-white py-3 rounded-lg font-semibold transition">
+                        Bayar Sekarang
+                    </button>
+                </div>
+            `;
+            selectedPayment = '';
+        }
+
+        // Select IDR payment method
+        let selectedIDRMethod = '';
+        function selectIDRMethod(method) {
+            selectedIDRMethod = method;
+            
+            // Reset all options
+            document.querySelectorAll('.idr-option').forEach(option => {
+                option.classList.remove('border-honey', 'bg-honey', 'bg-opacity-10');
+            });
+            
+            // Highlight selected option
+            event.target.closest('.idr-option').classList.add('border-honey', 'bg-honey', 'bg-opacity-10');
+            
+            // Enable payment button
+            const payBtn = document.getElementById('idrPayBtn');
+            payBtn.disabled = false;
+            payBtn.classList.remove('bg-gray-400', 'cursor-not-allowed');
+            payBtn.classList.add('bg-honey', 'hover:bg-honeyDark');
+            payBtn.textContent = `Bayar dengan ${method}`;
+        }
+
+        // Process IDR payment
+        function processIDRPayment() {
+            if (!selectedIDRMethod) {
+                showNotification('❌ Silakan pilih metode pembayaran terlebih dahulu!', 'error');
+                return;
+            }
+
+            const payBtn = document.getElementById('idrPayBtn');
+            payBtn.disabled = true;
+            payBtn.textContent = 'Processing...';
+
+            // Show payment instructions
+            showPaymentInstructions(selectedIDRMethod);
+        }
+
+        // Show payment instructions
+        function showPaymentInstructions(method) {
+            const modalContent = document.querySelector('#paymentModal .bg-white');
+            
+            const bankDetails = {
+                'BRI': { 
+                    name: 'Bank Rakyat Indonesia', 
+                    account: '1234-5678-9012-3456', 
+                    accountName: 'Madu Krasty Official',
+                    color: 'text-blue-600'
+                },
+                'BSI': { 
+                    name: 'Bank Syariah Indonesia', 
+                    account: '2345-6789-0123-4567', 
+                    accountName: 'Madu Krasty Official',
+                    color: 'text-green-600'
+                },
+                'BJB': { 
+                    name: 'Bank Jabar Banten', 
+                    account: '3456-7890-1234-5678', 
+                    accountName: 'Madu Krasty Official',
+                    color: 'text-red-600'
+                },
+                'SEABANK': { 
+                    name: 'SeaBank Digital', 
+                    account: '4567-8901-2345-6789', 
+                    accountName: 'Madu Krasty Official',
+                    color: 'text-blue-500'
+                },
+                'DANA': { 
+                    name: 'DANA Digital Wallet', 
+                    account: '085723609676', 
+                    accountName: 'Madu Krasty',
+                    color: 'text-blue-600'
+                },
+                'OVO': { 
+                    name: 'OVO Digital Payment', 
+                    account: '085723609676', 
+                    accountName: 'Madu Krasty',
+                    color: 'text-purple-600'
+                },
+                'GOPAY': { 
+                    name: 'GoPay Gojek Wallet', 
+                    account: '085723609676', 
+                    accountName: 'Madu Krasty',
+                    color: 'text-green-600'
+                }
+            };
+
+            const detail = bankDetails[method];
+            const isEwallet = ['DANA', 'OVO', 'GOPAY'].includes(method);
+
+            modalContent.innerHTML = `
+                <div class="text-center mb-6">
+                    <div class="text-4xl mb-2">💳</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Instruksi Pembayaran</h3>
+                    <p class="text-lg ${detail.color} font-semibold">${detail.name}</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-4 mb-6">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Total Pembayaran:</span>
+                            <span class="text-2xl font-bold text-honey">Rp ${currentProduct.priceIDR.toLocaleString()}</span>
+                        </div>
+                        <div class="border-t pt-3">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-gray-600">${isEwallet ? 'Nomor' : 'No. Rekening'}:</span>
+                                <span class="font-mono font-bold text-gray-800">${detail.account}</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Atas Nama:</span>
+                                <span class="font-semibold text-gray-800">${detail.accountName}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mb-6">
+                    <h4 class="font-semibold text-blue-800 mb-2">Langkah Pembayaran:</h4>
+                    <ol class="text-sm text-blue-700 space-y-1">
+                        <li>1. ${isEwallet ? 'Buka aplikasi ' + method : 'Transfer ke rekening di atas'}</li>
+                        <li>2. ${isEwallet ? 'Pilih Transfer/Kirim Uang' : 'Masukkan nominal yang tepat'}</li>
+                        <li>3. ${isEwallet ? 'Masukkan nomor tujuan' : 'Konfirmasi transfer'}</li>
+                        <li>4. Simpan bukti pembayaran</li>
+                        <li>5. Kirim bukti ke WhatsApp: 085723609676</li>
+                    </ol>
+                </div>
+
+                <div class="flex space-x-3">
+                    <button onclick="backToPaymentSelection()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 py-3 rounded-lg font-semibold transition">
+                        Kembali
+                    </button>
+                    <button onclick="confirmIDRPayment()" class="flex-1 bg-honey hover:bg-honeyDark text-white py-3 rounded-lg font-semibold transition">
+                        Sudah Transfer
+                    </button>
+                </div>
+            `;
+        }
+
+        // Confirm IDR payment
+        function confirmIDRPayment() {
+            closePaymentModal();
+            showSuccessModal();
+            showNotification('✅ Pembayaran IDR berhasil dikonfirmasi!', 'success');
+        }
+
+        // Process payment with improved crypto handling
+        async function processPayment() {
+            if (!selectedPayment) {
+                showNotification('❌ Silakan pilih metode pembayaran terlebih dahulu!', 'error');
+                return;
+            }
+
+            if (selectedPayment === 'idr') {
+                showIDRPaymentOptions();
+                return;
+            }
+
+            const payBtn = document.getElementById('payBtn');
+            payBtn.disabled = true;
+            payBtn.textContent = 'Processing...';
+
+            if (selectedPayment === 'crypto') {
+                if (!walletConnected) {
+                    showNotification('❌ Silakan hubungkan wallet MetaMask terlebih dahulu!', 'error');
+                    payBtn.disabled = false;
+                    payBtn.textContent = 'Bayar Sekarang';
+                    return;
+                }
+
+                try {
+                    showNotification('🔄 Memproses transaksi crypto...', 'info');
+
+                    // Convert ETH to Wei with proper precision
+                    const ethAmount = currentProduct.priceETH;
+                    const valueInWei = Math.floor(ethAmount * Math.pow(10, 18));
+                    const valueInHex = '0x' + valueInWei.toString(16);
+                    
+                    // Get current gas price
+                    const gasPrice = await window.ethereum.request({
+                        method: 'eth_gasPrice'
+                    });
+
+                    const transactionParameters = {
+                        to: '0x742d35Cc6634C0532925a3b8D4C9db96590c6C87', // Demo merchant address
+                        from: userAccount,
+                        value: valueInHex,
+                        gasPrice: gasPrice,
+                        gas: '0x5208', // 21000 gas limit for simple transfer
+                    };
+
+                    console.log('Transaction params:', transactionParameters);
+
+                    const txHash = await window.ethereum.request({
+                        method: 'eth_sendTransaction',
+                        params: [transactionParameters],
+                    });
+
+                    console.log('Transaction hash:', txHash);
+                    
+                    showNotification(`✅ Transaksi berhasil! Hash: ${txHash.slice(0, 10)}...`, 'success');
+                    closePaymentModal();
+                    showSuccessModal();
+                    
+                } catch (error) {
+                    console.error('Crypto payment error:', error);
+                    
+                    let errorMessage = 'Transaksi crypto gagal';
+                    
+                    if (error.code === 4001) {
+                        errorMessage = 'Transaksi dibatalkan oleh user';
+                    } else if (error.code === -32603) {
+                        errorMessage = 'Saldo tidak mencukupi atau gas fee terlalu rendah';
+                    } else if (error.message.includes('insufficient funds')) {
+                        errorMessage = 'Saldo ETH tidak mencukupi';
+                    }
+                    
+                    showNotification(`❌ ${errorMessage}`, 'error');
+                    
+                    payBtn.disabled = false;
+                    payBtn.textContent = 'Bayar Sekarang';
+                }
+            }
+        }
+
+        // Show success modal
+        function showSuccessModal() {
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successModal').classList.add('flex');
+        }
+
+        // Close success modal
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            document.getElementById('successModal').classList.remove('flex');
+        }
+
+        // Event listeners
+        document.getElementById('walletBtn').addEventListener('click', connectWallet);
+
+        // Initialize on page load
+        window.addEventListener('load', async () => {
+            if (isMetaMaskInstalled()) {
+                console.log('✅ MetaMask terdeteksi!');
+                
+                // Check if already connected
+                try {
+                    const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+                    if (accounts.length > 0) {
+                        userAccount = accounts[0];
+                        walletConnected = true;
+                        
+                        const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+                        const networkName = getNetworkName(chainId);
+                        
+                        updateWalletUI(userAccount, networkName);
+                        console.log('🔄 Auto-connected to:', userAccount);
+                    }
+                } catch (error) {
+                    console.log('No auto-connection available');
+                }
+            } else {
+                console.log('❌ MetaMask tidak terdeteksi');
+            }
+        });
+
+        // Handle MetaMask events
+        if (typeof window.ethereum !== 'undefined') {
+            // Handle account changes
+            window.ethereum.on('accountsChanged', async (accounts) => {
+                console.log('Account changed:', accounts);
+                
+                if (accounts.length === 0) {
+                    // User disconnected
+                    resetWalletUI();
+                    showNotification('🔌 Wallet terputus', 'warning');
+                } else {
+                    // Account switched
+                    userAccount = accounts[0];
+                    walletConnected = true;
+                    
+                    try {
+                        const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+                        const networkName = getNetworkName(chainId);
+                        updateWalletUI(userAccount, networkName);
+                        showNotification('🔄 Account berubah', 'info');
+                    } catch (error) {
+                        console.error('Error updating account:', error);
+                    }
+                }
+            });
+
+            // Handle network changes
+            window.ethereum.on('chainChanged', (chainId) => {
+                console.log('Network changed:', chainId);
+                const networkName = getNetworkName(chainId);
+                
+                if (walletConnected) {
+                    updateWalletUI(userAccount, networkName);
+                    showNotification(`🌐 Network berubah ke ${networkName}`, 'info');
+                }
+                
+                // Reload page to avoid any issues
+                setTimeout(() => {
+                    window.location.reload();
+                }, 2000);
+            });
+
+            // Handle connection
+            window.ethereum.on('connect', (connectInfo) => {
+                console.log('MetaMask connected:', connectInfo);
+            });
+
+            // Handle disconnection
+            window.ethereum.on('disconnect', (error) => {
+                console.log('MetaMask disconnected:', error);
+                resetWalletUI();
+                showNotification('🔌 Koneksi MetaMask terputus', 'error');
+            });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96bb02b1428d9c32',t:'MTc1NDYxNDEzMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
